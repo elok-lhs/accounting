@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapters 12 &amp; 13 — Payroll Journal Review</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f5f3;color:#1a1a18;padding:1.5rem;font-size:14px}
+.wrap{max-width:780px;margin:0 auto}
+h1{font-size:22px;font-weight:500;margin-bottom:.2rem}
+.subtitle{font-size:13px;color:#888780;margin-bottom:1.5rem}
+.section{background:#fff;border:.5px solid rgba(0,0,0,0.12);border-radius:12px;padding:1.25rem 1.5rem;margin-bottom:1.25rem}
+.sec-title{font-size:16px;font-weight:500;margin-bottom:.2rem}
+.sec-sub{font-size:12px;color:#888780;margin-bottom:1rem}
+.data-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 2rem;margin-bottom:.5rem}
+.data-row{display:flex;justify-content:space-between;font-size:13px;padding:5px 0;border-bottom:.5px solid rgba(0,0,0,0.08)}
+.data-label{color:#5F5E5A}
+.data-val{font-weight:500}
+.rate-note{font-size:12px;color:#888780;margin-top:.75rem;line-height:1.6;padding:.5rem .75rem;background:#f5f5f3;border-radius:8px}
+.step-label{font-size:11px;font-weight:500;color:#888780;margin:1rem 0 .5rem;text-transform:uppercase;letter-spacing:.05em}
+.tab-row{display:flex;gap:6px;margin-bottom:1.25rem;flex-wrap:wrap}
+.tab{padding:7px 16px;border:.5px solid rgba(0,0,0,0.15);border-radius:8px;cursor:pointer;font-size:13px;background:#f5f5f3;color:#5F5E5A;font-family:inherit;transition:background .12s}
+.tab:hover{background:#e8e7e3}
+.tab.active{background:#fff;border-color:rgba(0,0,0,0.35);color:#1a1a18;font-weight:500}
+.panel{display:none}.panel.active{display:block}
+.je-table{width:100%;border-collapse:collapse;margin-bottom:.75rem}
+.je-table th{font-size:11px;font-weight:500;color:#888780;text-align:left;padding:5px 8px;border-bottom:1px solid rgba(0,0,0,0.12)}
+.je-table th.r{text-align:right}
+.je-table td{padding:4px 6px;border-bottom:.5px solid rgba(0,0,0,0.07);vertical-align:middle}
+.je-table td.num{font-size:12px;color:#888780;text-align:center;width:30px}
+.je-table td.amt{text-align:right;width:110px}
+.je-table td.indent input{padding-left:20px}
+input[type=text]{background:#f5f5f3;border:.5px solid rgba(0,0,0,0.15);border-radius:6px;padding:6px 8px;font-size:13px;color:#1a1a18;font-family:inherit;width:100%;outline:none;transition:border .12s}
+input[type=text]:focus{border-color:rgba(0,0,0,0.4);background:#fff}
+input.ok{background:#EAF3DE;border-color:#3B6D11;color:#27500A}
+input.bad{background:#FCEBEB;border-color:#A32D2D;color:#501313}
+input.locked{background:#f0efe8;pointer-events:none;opacity:.45}
+.btn-row{display:flex;gap:8px;margin-top:.75rem;flex-wrap:wrap}
+button{padding:9px 20px;background:#fff;border:.5px solid rgba(0,0,0,0.2);border-radius:8px;cursor:pointer;font-size:13px;color:#1a1a18;font-family:inherit;transition:background .12s}
+button:hover{background:#f5f5f3}
+button.primary{border-color:rgba(0,0,0,0.35)}
+.fb-box{margin-top:.75rem;padding:10px 14px;border-radius:8px;font-size:13px;line-height:1.6;display:none}
+.fb-box.ok{background:#EAF3DE;color:#27500A}
+.fb-box.bad{background:#FCEBEB;color:#501313}
+.fb-box.info{background:#E6F1FB;color:#0C447C}
+.score-bar{display:flex;gap:12px;margin-top:.5rem}
+.sc{background:#f5f5f3;border-radius:8px;padding:.6rem 1rem;text-align:center;flex:1}
+.sc-n{font-size:22px;font-weight:500}
+.sc-l{font-size:11px;color:#888780;margin-top:2px}
+.hint-box{background:#FAEEDA;border-radius:8px;padding:10px 14px;font-size:13px;color:#633806;margin-top:.75rem;line-height:1.6}
+@media(max-width:580px){
+  .data-grid{grid-template-columns:1fr}
+  .tab-row{gap:4px}
+  .tab{font-size:12px;padding:6px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Greenfield Supply Co. — Payroll journal review</h1>
+  <p class="subtitle">Chapters 12 &amp; 13 · Semimonthly pay period ending June 15</p>
+
+  <div class="section">
+    <div class="sec-title">Payroll register summary</div>
+    <div class="sec-sub">Use the data below to complete all three journal entries.</div>
+    <div class="step-label">Employee withholdings</div>
+    <div class="data-grid">
+      <div>
+        <div class="data-row"><span class="data-label">Total earnings (salary expense)</span><span class="data-val">$14,800.00</span></div>
+        <div class="data-row"><span class="data-label">Federal income tax withheld</span><span class="data-val">$1,628.00</span></div>
+        <div class="data-row"><span class="data-label">Social security tax withheld (6.2%)</span><span class="data-val">$917.60</span></div>
+        <div class="data-row"><span class="data-label">Medicare tax withheld (1.45%)</span><span class="data-val">$214.60</span></div>
+        <div class="data-row"><span class="data-label">Health insurance premiums withheld</span><span class="data-val">$540.00</span></div>
+        <div class="data-row"><span class="data-label">Retirement plan (401k) withheld</span><span class="data-val">$296.00</span></div>
+        <div class="data-row" style="border:none"><span class="data-label">Net pay (total)</span><span class="data-val">$11,203.80</span></div>
+      </div>
+      <div>
+        <div class="data-row" style="border:none"><span class="data-label" style="font-weight:500;color:#1a1a18">Employer tax rates &amp; amounts</span></div>
+        <div class="data-row"><span class="data-label">Social security (employer match, 6.2%)</span><span class="data-val">$917.60</span></div>
+        <div class="data-row"><span class="data-label">Medicare (employer match, 1.45%)</span><span class="data-val">$214.60</span></div>
+        <div class="data-row"><span class="data-label">Federal unemployment tax (FUTA, 0.6%)</span><span class="data-val">$88.80</span></div>
+        <div class="data-row" style="border:none"><span class="data-label">State unemployment tax (SUTA, 5.4%)</span><span class="data-val">$799.20</span></div>
+      </div>
+    </div>
+    <div class="rate-note">Note: FUTA and SUTA apply to the first $7,400 of each employee's wages. No employee has reached the wage base yet this period. Total FUTA/SUTA base this period = $14,800.00.</div>
+  </div>
+
+  <div class="section">
+    <div class="tab-row">
+      <button class="tab active" onclick="switchTab(0)">Entry 1 — Record payroll</button>
+      <button class="tab" onclick="switchTab(1)">Entry 2 — Employer taxes</button>
+      <button class="tab" onclick="switchTab(2)">Entry 3 — Pay liabilities</button>
+    </div>
+
+    <div id="p0" class="panel active">
+      <div class="sec-title">Journal entry 1: Record the payroll</div>
+      <div class="sec-sub">Date: June 15 &nbsp;|&nbsp; Record the semimonthly payroll. Debit the salary expense; credit each withheld liability and net pay.</div>
+      <table class="je-table">
+        <thead><tr><th style="width:30px">#</th><th>Account title</th><th class="r">Debit</th><th class="r">Credit</th></tr></thead>
+        <tbody id="e0body"></tbody>
+      </table>
+      <div class="btn-row">
+        <button class="primary" onclick="checkEntry(0)">Check entry 1</button>
+        <button onclick="resetEntry(0)">Reset</button>
+      </div>
+      <div id="fb0" class="fb-box"></div>
+    </div>
+
+    <div id="p1" class="panel">
+      <div class="sec-title">Journal entry 2: Record employer payroll taxes</div>
+      <div class="sec-sub">Date: June 15 &nbsp;|&nbsp; Record the employer's share of payroll taxes. Debit the expense; credit each tax payable.</div>
+      <table class="je-table">
+        <thead><tr><th style="width:30px">#</th><th>Account title</th><th class="r">Debit</th><th class="r">Credit</th></tr></thead>
+        <tbody id="e1body"></tbody>
+      </table>
+      <div class="btn-row">
+        <button class="primary" onclick="checkEntry(1)">Check entry 2</button>
+        <button onclick="resetEntry(1)">Reset</button>
+      </div>
+      <div id="fb1" class="fb-box"></div>
+    </div>
+
+    <div id="p2" class="panel">
+      <div class="sec-title">Journal entry 3: Pay payroll tax liabilities</div>
+      <div class="sec-sub">Date: June 20 &nbsp;|&nbsp; Paid cash for the liability for employee federal income tax, and combined employee + employer social security and Medicare taxes.</div>
+      <table class="je-table">
+        <thead><tr><th style="width:30px">#</th><th>Account title</th><th class="r">Debit</th><th class="r">Credit</th></tr></thead>
+        <tbody id="e2body"></tbody>
+      </table>
+      <div class="btn-row">
+        <button class="primary" onclick="checkEntry(2)">Check entry 3</button>
+        <button onclick="resetEntry(2)">Reset</button>
+      </div>
+      <div id="fb2" class="fb-box"></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-title">Progress</div>
+    <div class="score-bar">
+      <div class="sc"><div class="sc-n" id="sc0">—</div><div class="sc-l">Entry 1</div></div>
+      <div class="sc"><div class="sc-n" id="sc1">—</div><div class="sc-l">Entry 2</div></div>
+      <div class="sc"><div class="sc-n" id="sc2">—</div><div class="sc-l">Entry 3</div></div>
+    </div>
+  </div>
+
+  <div class="hint-box">
+    <strong>Helpful reminders:</strong> Debited accounts are written first and flush left. Credited accounts are indented. Entry 1 debits = Entry 1 credits (they must balance). Entry 2 debit = sum of all four employer tax credits. Entry 3 combines both employee and employer shares of SS and Medicare taxes.
+  </div>
+</div>
+
+<script>
+const entries = [
+  { rows: [
+    {n:1,side:'D',acct:'Salary Expense',                   dr:'14800.00',cr:''},
+    {n:2,side:'C',acct:'Employee Income Tax Payable',       dr:'',cr:'1628.00'},
+    {n:3,side:'C',acct:'Social Security Tax Payable',       dr:'',cr:'917.60'},
+    {n:4,side:'C',acct:'Medicare Tax Payable',              dr:'',cr:'214.60'},
+    {n:5,side:'C',acct:'Health Insurance Premiums Payable', dr:'',cr:'540.00'},
+    {n:6,side:'C',acct:'Retirement Benefits Payable',       dr:'',cr:'296.00'},
+    {n:7,side:'C',acct:'Cash',                              dr:'',cr:'11203.80'},
+  ]},
+  { rows: [
+    {n:1,side:'D',acct:'Payroll Taxes Expense',             dr:'2020.20',cr:''},
+    {n:2,side:'C',acct:'Social Security Tax Payable',       dr:'',cr:'917.60'},
+    {n:3,side:'C',acct:'Medicare Tax Payable',              dr:'',cr:'214.60'},
+    {n:4,side:'C',acct:'Unemployment Tax Payable—Federal',  dr:'',cr:'88.80'},
+    {n:5,side:'C',acct:'Unemployment Tax Payable—State',    dr:'',cr:'799.20'},
+  ]},
+  { rows: [
+    {n:1,side:'D',acct:'Employee Income Tax Payable',       dr:'1628.00',cr:''},
+    {n:2,side:'D',acct:'Social Security Tax Payable',       dr:'1835.20',cr:''},
+    {n:3,side:'D',acct:'Medicare Tax Payable',              dr:'429.20', cr:''},
+    {n:4,side:'C',acct:'Cash',                              dr:'',cr:'3892.40'},
+  ]}
+];
+
+const altAccts = [
+  ['salary expense','salaries expense','wages expense','salaries and wages expense'],
+  ['employee income tax payable','federal income tax payable','income tax payable','employee income taxes payable'],
+  ['social security tax payable','fica—social security payable','social security payable','fica social security payable'],
+  ['medicare tax payable','fica—medicare payable','medicare payable','fica medicare payable'],
+  ['health insurance premiums payable','health insurance payable','employee health insurance payable'],
+  ['retirement benefits payable','401k payable','retirement plan payable','employee retirement payable','401(k) payable'],
+  ['cash'],
+  ['payroll taxes expense','payroll tax expense','employer payroll taxes expense'],
+  ['unemployment tax payable—federal','federal unemployment tax payable','futa payable','unemployment tax payable - federal'],
+  ['unemployment tax payable—state','state unemployment tax payable','suta payable','unemployment tax payable - state'],
+];
+
+function norm(s){return s.trim().toLowerCase().replace(/[–\u2014]/g,'—')}
+
+function acctOk(input,correct){
+  const n=norm(input), c=norm(correct);
+  if(n===c) return true;
+  for(const g of altAccts){ if(g.includes(c)&&g.includes(n)) return true; }
+  return false;
+}
+
+function amtOk(input,correct){
+  if(correct==='') return input.trim()===''||input.trim()==='0'||input.trim()==='0.00';
+  const v=parseFloat(input.replace(/[$,]/g,''));
+  return !isNaN(v)&&Math.abs(v-parseFloat(correct))<0.005;
+}
+
+function buildTable(ei){
+  const tbody=document.getElementById('e'+ei+'body');
+  tbody.innerHTML='';
+  entries[ei].rows.forEach((r,i)=>{
+    const ind=r.side==='C'?'indent':'';
+    const dLocked=r.dr===''?'locked':'';
+    const cLocked=r.cr===''?'locked':'';
+    tbody.innerHTML+=`<tr>
+      <td class="num">${r.n}</td>
+      <td class="${ind}"><input type="text" id="e${ei}a${i}" placeholder="${r.side==='D'?'Account debited':'Account credited'}" autocomplete="off" spellcheck="false"></td>
+      <td class="amt"><input type="text" id="e${ei}d${i}" class="${dLocked}" placeholder="${r.dr?'0.00':''}" ${r.dr===''?'tabindex="-1"':''}></td>
+      <td class="amt"><input type="text" id="e${ei}c${i}" class="${cLocked}" placeholder="${r.cr?'0.00':''}" ${r.cr===''?'tabindex="-1"':''}></td>
+    </tr>`;
+  });
+}
+
+function checkEntry(ei){
+  const rows=entries[ei].rows;
+  let allOk=true, wrong=[];
+  rows.forEach((r,i)=>{
+    const aEl=document.getElementById('e'+ei+'a'+i);
+    const dEl=document.getElementById('e'+ei+'d'+i);
+    const cEl=document.getElementById('e'+ei+'c'+i);
+    const aOk=acctOk(aEl.value,r.acct);
+    const dOk=amtOk(dEl.value,r.dr);
+    const cOk=amtOk(cEl.value,r.cr);
+    const ok=aOk&&dOk&&cOk;
+    if(!ok) allOk=false;
+    aEl.className=aOk?'ok':'bad';
+    if(r.dr!=='') dEl.className=dOk?'ok':'bad';
+    if(r.cr!=='') cEl.className=cOk?'ok':'bad';
+    if(!ok){
+      let issues=[];
+      if(!aOk) issues.push('account name');
+      if(!dOk&&r.dr!=='') issues.push('debit amount');
+      if(!cOk&&r.cr!=='') issues.push('credit amount');
+      wrong.push('Line '+r.n+' ('+issues.join(', ')+')');
+    }
+  });
+  const fb=document.getElementById('fb'+ei);
+  fb.style.display='block';
+  const sc=document.getElementById('sc'+ei);
+  if(allOk){
+    fb.className='fb-box ok';
+    fb.innerHTML='<strong>Correct!</strong> All accounts and amounts are right. Entry '+( ei+1)+' is complete.';
+    sc.textContent='✓'; sc.style.color='#1D9E75';
+  } else {
+    fb.className='fb-box bad';
+    fb.innerHTML='<strong>Not quite.</strong> Review: '+wrong.join('; ')+'. Remember — debited accounts go first, credited accounts are indented.';
+    sc.textContent='✗'; sc.style.color='#A32D2D';
+  }
+}
+
+function revealEntry(ei){
+  entries[ei].rows.forEach((r,i)=>{
+    const aEl=document.getElementById('e'+ei+'a'+i);
+    const dEl=document.getElementById('e'+ei+'d'+i);
+    const cEl=document.getElementById('e'+ei+'c'+i);
+    aEl.value=r.acct; aEl.className='ok';
+    if(r.dr!==''){dEl.value=r.dr;dEl.className='ok';}
+    if(r.cr!==''){cEl.value=r.cr;cEl.className='ok';}
+  });
+  const fb=document.getElementById('fb'+ei);
+  fb.style.display='block';
+  const hints=[
+    'Salary Expense is debited for total earnings ($14,800.00). Each withholding becomes a separate credit liability. Cash is credited for net pay only ($11,203.80).',
+    'Payroll Taxes Expense = employer SS + Medicare + FUTA + SUTA = $917.60 + $214.60 + $88.80 + $799.20 = $2,020.20. Each tax gets its own credit payable account.',
+    'Social Security Tax Payable = employee share + employer share = $917.60 + $917.60 = $1,835.20. Medicare Tax Payable = $214.60 + $214.60 = $429.20. Total cash paid = $1,628.00 + $1,835.20 + $429.20 = $3,892.40.'
+  ];
+  fb.className='fb-box info';
+  fb.innerHTML='<strong>Answer revealed.</strong> '+hints[ei];
+  document.getElementById('sc'+ei).textContent='—';
+  document.getElementById('sc'+ei).style.color='';
+}
+
+function resetEntry(ei){
+  entries[ei].rows.forEach((r,i)=>{
+    document.getElementById('e'+ei+'a'+i).value='';
+    document.getElementById('e'+ei+'a'+i).className='';
+    const dEl=document.getElementById('e'+ei+'d'+i);
+    const cEl=document.getElementById('e'+ei+'c'+i);
+    dEl.value=''; if(r.dr!=='') dEl.className=''; else dEl.className='locked';
+    cEl.value=''; if(r.cr!=='') cEl.className=''; else cEl.className='locked';
+  });
+  const fb=document.getElementById('fb'+ei);
+  fb.style.display='none'; fb.className='fb-box';
+  document.getElementById('sc'+ei).textContent='—';
+  document.getElementById('sc'+ei).style.color='';
+}
+
+function switchTab(i){
+  document.querySelectorAll('.tab').forEach((t,j)=>t.classList.toggle('active',j===i));
+  document.querySelectorAll('.panel').forEach((p,j)=>p.classList.toggle('active',j===i));
+}
+
+buildTable(0);buildTable(1);buildTable(2);
+</script>
+</body>
+</html>
