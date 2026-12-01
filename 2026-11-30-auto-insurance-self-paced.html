@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auto Insurance Basics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, plain, classroom; Mr. Lok's voice, no hype
+   IDEA: a road trip through the lesson; each step is a mile marker on a lane
+   PICTURE: asphalt band with a yellow centre line that fills as you progress
+   COLOUR and TYPE: asphalt #1d2125, lane yellow #f2c230, white; Archivo wide for heads
+   LAYOUT: one calm column, one step on screen at a time, Back/Next at the bottom */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121416);--ink:light-dark(#16191c,#eef0f2);--soft:light-dark(#f2f3f4,#1d2125);--line:light-dark(#d5d8db,#33383d);--road:#1d2125;--lane:#f2c230;--ok:light-dark(#11734b,#5fd39e);--no:light-dark(#b3261e,#ff8a80);--mute:light-dark(#555b61,#a9b0b6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--road);color:#fff;padding:22px max(5vw,16px) 0}
+header h1{font-stretch:112%;font-weight:800;font-size:clamp(28px,5vw,44px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
+header p{margin:0 0 18px;color:#c9ced3;max-width:62ch}
+.lane{position:relative;height:34px;border-top:2px solid #3a4046}
+.dash{position:absolute;top:15px;left:0;right:0;height:4px;background:repeating-linear-gradient(90deg,#5b6167 0 26px,transparent 26px 46px)}
+.fill{position:absolute;top:15px;left:0;height:4px;background:var(--lane);transition:width .4s}
+.car{position:absolute;top:5px;width:34px;height:22px;transition:left .4s}
+.steps{display:flex;gap:6px;flex-wrap:wrap;padding:10px 0 14px}
+.steps button{font:600 13px Archivo,sans-serif;color:#c9ced3;background:transparent;border:1px solid #444b52;border-radius:99px;padding:6px 11px;min-height:34px;cursor:pointer}
+.steps button[aria-current=step]{background:var(--lane);color:#16191c;border-color:var(--lane)}
+main{max-width:760px;margin:0 auto;padding:clamp(22px,4vw,44px) max(5vw,16px) 40px}
+h2{font-stretch:112%;font-weight:800;font-size:clamp(24px,4vw,32px);line-height:1.1;margin:0 0 12px}
+h3{font-size:19px;margin:22px 0 6px}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:18px;margin:14px 0}
+.doc{border-left:5px solid var(--lane);background:var(--soft);padding:12px 16px;border-radius:0 10px 10px 0;margin:16px 0}
+.tf{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+button.pick,.nav button,.hint{font:600 16px Archivo,sans-serif;min-height:44px;padding:8px 18px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button.pick[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--lane);outline-offset:2px}
+.fb{margin-top:10px;font-size:16px}.fb b.ok{color:var(--ok)}.fb b.no{color:var(--no)}
+table{width:100%;border-collapse:collapse;font-size:16px}
+td,th{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}
+td.n{text-align:right;white-space:nowrap}
+label{display:block;font-weight:600;margin-top:12px}
+input[type=number]{font:16px Archivo,sans-serif;width:100%;max-width:220px;min-height:44px;padding:8px 10px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.big{font-stretch:112%;font-weight:800;font-size:clamp(30px,6vw,46px);line-height:1}
+.mute{color:var(--mute);font-size:15px}
+.hint{font-size:15px;min-height:40px;padding:6px 14px;border-width:1px;margin-top:8px}
+.hintbox{margin-top:8px;padding:10px 14px;border-radius:8px;border:1px dashed var(--line)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:30px;padding-top:18px;border-top:1px solid var(--line)}
+.nav button.go{background:var(--lane);border-color:var(--lane);color:#16191c}
+.pools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pool{background:var(--road);color:#fff;border-radius:12px;padding:14px;text-align:center}
+.pool .big{color:var(--lane);font-size:clamp(24px,5vw,36px)}
+ul.check{list-style:none;padding:0}ul.check li{padding:6px 0}
+@media(max-width:600px){.pools{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.fill,.car{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Auto Insurance: What You Need Before You Drive</h1>
+  <p>Work at your own pace. Keep your <b>Auto Insurance</b> doc from Google Classroom open in another tab. Anything marked <b>✎ In your doc</b> goes there, and that's what you turn in.</p>
+  <div class="lane" aria-hidden="true"><div class="dash"></div><div class="fill" id="fill"></div>
+    <svg class="car" id="car" viewBox="0 0 34 22"><rect x="2" y="7" width="30" height="10" rx="4" fill="#f2c230"/><path d="M8 7l4-5h10l4 5z" fill="#f2c230"/><path d="M12 6.5l2.5-3h3V6.5zM19 6.5V3.5h2.5l2.5 3z" fill="#1d2125"/><circle cx="9" cy="18" r="3.2" fill="#0b0c0d"/><circle cx="25" cy="18" r="3.2" fill="#0b0c0d"/></svg></div>
+  <nav class="steps" id="steps" aria-label="Lesson steps"></nav>
+</header>
+<main>
+  <section data-step="Start">
+    <h2>Before you drive off the lot</h2>
+    <p>In Connecticut, you need three things in place before you can legally drive a new car off the lot:</p>
+    <div class="card"><ul class="check"><li>🪪 &nbsp;<b>Driver's license</b></li><li>📄 &nbsp;<b>Title and registration</b></li><li>🛡️ &nbsp;<b>Proof of insurance</b></li></ul></div>
+    <p>Today is about the third one. Think about it: how many people in this class already drive? How many will in the next year? Insurance is about to be one of your regular bills.</p>
+    <label for="sname">Type your first and last name. It will go on your results at the end.</label>
+    <input id="sname" type="text" autocomplete="name" style="font:16px Archivo,sans-serif;width:100%;max-width:360px;min-height:44px;padding:8px 10px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)">
+    <p class="mute">About 40 minutes today. Use the Next button or the step buttons at the top.</p>
+  </section>
+
+  <section data-step="True or False" hidden>
+    <h2>True or false?</h2>
+    <p>Make your best guess on each one, then read why. Some of these surprise people.</p>
+    <div id="tf"></div>
+  </section>
+
+  <section data-step="What would it cost?" hidden>
+    <h2>What if… you had to pay for it yourself?</h2>
+    <div class="card">You're stopped at a stop sign. The driver behind you is distracted and hits the back of your car. Your <b>bumper</b>, <b>rear suspension</b>, and <b>rear window</b> are damaged.</div>
+    <label for="guess">First, a gut guess: what do you think the repairs would cost? ($)</label>
+    <input id="guess" type="number" min="0" step="100" inputmode="numeric" placeholder="e.g. 2000">
+    <h3>Now check the real costs</h3>
+    <table class="scroll"><thead><tr><th>Repair</th><th class="n">Typical cost</th></tr></thead><tbody id="costs"></tbody></table>
+    <p>Add up the <b>low</b> and <b>high</b> costs for just the three damaged parts (bumper, suspension, rear window).</p>
+    <label for="lo">Low total ($)</label><input id="lo" type="number" min="0" inputmode="numeric">
+    <label for="hi">High total ($)</label><input id="hi" type="number" min="0" inputmode="numeric">
+    <div class="fb" id="rangefb" aria-live="polite"></div>
+    <button class="hint" id="revealCost" type="button">Show the real-world bill</button>
+    <div class="hintbox" id="costbox" hidden>Body shops often find <b>hidden damage</b>, like a bent frame, once they take the car apart. The example repair bill in Mr. Lok's lesson came to <span class="big" style="display:block;margin:8px 0">$12,400</span>Compare that with your gut guess. Most people guess way too low.</div>
+  </section>
+
+  <section data-step="What is insurance?" hidden>
+    <h2>What if you can't afford it?</h2>
+    <p>That's exactly why insurance exists. Hardly anyone has $12,400 sitting around for a surprise repair.</p>
+    <div class="card"><b>Auto insurance:</b> a group of people each pay a <b>premium</b>. In exchange, the insurance company pays for covered losses from accidents, theft, or natural disasters.<br><br>Your <b>premium depends on your risk</b>: how likely you are to have an accident or a claim.</div>
+    <p>Here's how that plays out. Three groups of drivers are each put in a different pool:</p>
+    <div class="pools"><div class="pool">Pool A<div class="big">$450</div></div><div class="pool">Pool B<div class="big">$550</div></div><div class="pool">Pool C<div class="big">$800</div></div></div>
+    <h3>Think about it</h3>
+    <p>Why would drivers in Pool C pay almost twice as much as Pool A? Which pool do you think a brand-new 16-year-old driver lands in, and why? Think it over. You'll see this idea again when you're figuring out premiums.</p>
+  </section>
+
+  <section data-step="Types of coverage" hidden>
+    <h2>Types of coverage</h2>
+    <p>An auto policy is really a bundle of separate coverages. Each one pays in a specific situation.</p>
+    <div class="doc"><b>✎ In your doc:</b> Fill in the first table. For each type of coverage, describe what it covers and the <b>minimum amount Connecticut requires</b>. If CT doesn't require it, write "not required." Define <b>deductible</b> in the last row.</div>
+    <h3>Where to look</h3>
+    <p>Search for things like <i>"Connecticut minimum auto insurance requirements"</i> or <i>"what does collision insurance cover."</i> The <b>Connecticut Insurance Department</b> (portal.ct.gov/cid) and big insurers' websites are good sources.</p>
+    <h3>Two questions to keep in mind</h3>
+    <ul><li>Which coverages pay for <b>other people</b> when <b>you</b> cause the accident?</li><li>Which ones pay for <b>your own car</b>, and what's the difference between them?</li></ul>
+    <p class="mute">Finish the table before moving on. You'll need it for every scenario.</p>
+  </section>
+
+  <section data-step="Scenarios" hidden>
+    <h2>Whose insurance pays?</h2>
+    <p>Use <b>your policy</b> below and your coverage table. For each scenario, answer the three questions in your doc.</p>
+    <div class="card"><b>Your policy</b><table><tbody id="policy"></tbody></table></div>
+    <div class="doc"><b>✎ In your doc, for each scenario:</b> (1) Which of <b>your</b> coverages apply? (2) Which of the <b>other driver's</b> coverages apply? (3) How much do <b>you</b> pay out of pocket, and how much does insurance pay?</div>
+    <div id="scen"></div>
+  </section>
+
+  <section data-step="Finish" hidden>
+    <h2>Before you turn it in</h2>
+    <ul class="check" id="final"></ul>
+    <h3>Copy your results into your doc</h3>
+    <p>Click the button, then paste (Ctrl+V) at the <b>bottom of your Auto Insurance doc</b>. If the button doesn't work, select all the text in the box, copy it, and paste it.</p>
+    <button class="pick" id="copyRes" type="button" style="background:var(--lane);border-color:var(--lane);color:#16191c">Copy my results</button>
+    <span id="copyMsg" class="mute" aria-live="polite" style="margin-left:10px"></span>
+    <textarea id="resBox" readonly rows="9" style="display:block;width:100%;margin-top:12px;font:15px/1.45 Archivo,sans-serif;padding:10px;border:2px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink)"></textarea>
+    <p>Then <b>turn in your Auto Insurance doc</b> in Google Classroom. If you still have time, go back to the true or false questions you missed and see if they make more sense now.</p>
+  </section>
+
+  <div class="nav"><button id="back" type="button">← Back</button><button id="next" class="go" type="button">Next →</button></div>
+</main>
+<script>
+{
+const TF=[
+ ["My parents' insurance will always cover me if I'm driving their car.",false,"Not <i>always</i>. Once you're licensed, most insurers expect you to be <b>listed on your parents' policy</b> as a driver in the household. Coverage can also be limited or denied if you're excluded from the policy, using the car for a job, or if the damage goes over the policy's limits."],
+ ["If someone else drives my car and gets in an accident, it's their insurance that pays.",false,"Usually <b>insurance follows the car</b>. If you let a friend drive and they crash, <b>your</b> policy normally pays first. Their insurance may help only after yours runs out. That's why you should think twice before handing over your keys."],
+ ["Red cars cost more to insure.",false,"Myth! Insurers don't care about color. They look at the car's <b>make, model, age, safety ratings, repair costs and theft rates</b>, plus the <b>driver's</b> age, record and location. A red Honda and a gray Honda cost the same."],
+ ["The State of Connecticut requires every car owner to have auto insurance.",true,"True. Connecticut requires insurance on every <b>registered vehicle</b>, including liability and uninsured/underinsured motorist coverage at the state minimums. Driving without it can mean fines and a suspended registration."],
+ ["My insurance covers me if I'm using my car for ridesharing (like Uber or Lyft).",false,"Usually not. Most personal policies <b>exclude driving for pay</b>. Uber and Lyft provide some coverage at certain times, but there can be gaps, like when the app is on and you're waiting for a ride request. Rideshare drivers often add a special <b>rideshare endorsement</b> to their policy."],
+ ["My insurance premiums go down if I get good grades.",true,"Usually true. Many insurers offer a <b>good student discount</b> to young drivers, often for a B average (3.0) or better. It can save a real chunk of money, so your report card literally pays."]
+];
+const COSTS=[["Bumper repair/replacement",500,2000,1],["Scratch repair",150,2500],["Frame damage",600,10000],["Air bag replacement",1000,1500],["Suspension damage repair",1000,5000,1],["Engine replacement",1000,7500],["Seat belt repair",150,200],["Windshield repair",20,325],["Window replacement",250,450,1],["Windshield replacement",200,400]];
+const POLICY=[["Liability – Bodily Injury","$25,000 per person"],["Liability – Property Damage","$50,000 per accident"],["Uninsured/Underinsured Motorist","$25,000 per person"],["Medical Payments","$25,000 per person"],["Collision","$50,000, $500 deductible per occurrence"],["Comprehensive","$50,000, $500 deductible per occurrence"],["Full Glass","No deductible"]];
+const SC=[
+ ["Scenario #1","Maria, a 17-year-old driver, rear-ends you at a stoplight. The accident is ruled <b>her fault</b>. Your bumper is damaged, and Maria's car has a dent in the hood. After leaving the scene, you go to the hospital to get checked out. Maria has the same insurance coverage you do.<br><b>Damage to your car: $1,500. Your medical bills: $1,000.</b>",
+  ["Start with fault. When the other driver causes the crash, whose <b>liability</b> coverage pays for <i>your</i> car? For <i>your</i> injuries?","Look at Maria's two liability coverages: one is for property and one is for bodies. Do the amounts fit under her limits?","When someone else's insurance pays, does <b>your</b> deductible come into it? What about Maria's dented hood: whose coverage handles that?"]],
+ ["Scenario #2","A tree branch falls on your <b>parked</b> car during a storm, smashing the windshield ($500 damage) and denting the roof ($1,700 damage). No one was injured.",
+  ["Is there another driver? Was there a collision with a car? Which coverage is for damage from storms, falling objects and theft?","The windshield has its own coverage. Check its deductible in your policy.","Do the roof and the windshield get treated the same way? Figure out each part, then add."]],
+ ["Scenario #3","You get into an accident where the <b>other driver is at fault</b>. The other driver <b>doesn't have insurance</b>. Your car has $3,000 in damage, and you have $500 in medical bills.",
+  ["The other driver has no liability coverage to pay you, so which of <b>your</b> coverages is built for exactly this?","In Connecticut, uninsured motorist coverage pays for <b>injuries</b>. So what pays to fix your car, and does a deductible apply?","Two separate bills: the car and your medical bills. Work them out one at a time."]],
+ ["Scenario #4","A deer jumps in front of your car while you're driving, and you <b>swerve</b> to avoid it. Your car <b>hits a tree</b>. You have $5,000 in damage to your car and $2,000 in medical bills.",
+  ["Read carefully: did you hit the deer? What did your car actually hit?","Hitting an object, like a tree or a pole, is handled differently from hitting an animal. Check your coverage table.","Who else is involved? Which coverage pays for <b>your own</b> medical bills when there's no other driver?"]]
+];
+const FINAL=["My coverage table is filled in, including CT minimums and the deductible definition","Scenario #1: all three questions answered","Scenario #2: all three questions answered","Scenario #3: all three questions answered","Scenario #4: all three questions answered","My dollar amounts show what I pay and what insurance pays"];
+const $=id=>document.getElementById(id);
+const fmt=n=>'$'+n.toLocaleString('en-US');
+$('tf').innerHTML=TF.map((q,i)=>`<div class="card"><b>${i+1}.</b> ${q[0]}<div class="tf"><button class="pick" type="button" data-q="${i}" data-a="1" aria-pressed="false">True</button><button class="pick" type="button" data-q="${i}" data-a="0" aria-pressed="false">False</button></div><div class="fb" id="fb${i}" aria-live="polite"></div></div>`).join('');
+$('costs').innerHTML=COSTS.map(c=>`<tr${c[3]?' style="font-weight:700"':''}><td>${c[0]}${c[3]?' ◀ damaged':''}</td><td class="n">${fmt(c[1])} – ${fmt(c[2])}</td></tr>`).join('');
+$('policy').innerHTML=POLICY.map(p=>`<tr><td>${p[0]}</td><td>${p[1]}</td></tr>`).join('');
+$('scen').innerHTML=SC.map((s,i)=>`<div class="card"><h3 style="margin-top:0">${s[0]}</h3><p style="margin:0">${s[1]}</p><button class="hint" type="button" data-s="${i}">Need a hint?</button><div class="hintbox" id="h${i}" hidden></div></div>`).join('');
+$('final').innerHTML=FINAL.map((f,i)=>`<li><label style="display:flex;gap:10px;font-weight:400;margin:0"><input type="checkbox" id="c${i}" style="width:22px;height:22px;flex:none"> ${f}</label></li>`).join('');
+const hintN=SC.map(()=>0);
+const tfFirst=TF.map(()=>null);
+const results=()=>{
+ const nm=$('sname').value.trim()||'(no name entered)';
+ const done=tfFirst.filter(x=>x!==null).length,right=tfFirst.filter(x=>x===true).length;
+ const tfLine=tfFirst.map((x,i)=>`Q${i+1} ${x===null?'not answered':x?'right':'wrong'}`).join(', ');
+ const g=$('guess').value,lo=$('lo').value,hi=$('hi').value;
+ const checks=FINAL.filter((f,i)=>$('c'+i).checked).length;
+ return ['AUTO INSURANCE: SELF-PACED RESULTS','Name: '+nm,'Completed: '+new Date().toLocaleString('en-US',{dateStyle:'medium',timeStyle:'short'}),
+  `True/False (first try): ${right} of ${TF.length} right, ${done} answered (${tfLine})`,
+  'Repair cost gut guess: '+(g?fmt(+g):'not entered'),
+  'Damaged-parts range: low '+(lo?fmt(+lo):'not entered')+', high '+(hi?fmt(+hi):'not entered')+((+lo===1750&&+hi===7450)?' (correct)':''),
+  'Hints used: '+hintN.map((n,i)=>`Scenario ${i+1}: ${n}`).join(', '),
+  `Checklist: ${checks} of ${FINAL.length} items checked`].join('\n');};
+const refresh=()=>{$('resBox').value=results()};
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.id==='copyRes'){refresh();const t=$('resBox').value,m=$('copyMsg');
+  const fallback=()=>{$('resBox').focus();$('resBox').select();m.textContent='Text selected. Press Ctrl+C to copy.'};
+  try{navigator.clipboard.writeText(t).then(()=>{m.textContent='✓ Copied! Now paste it into your doc.'},fallback)}catch(err){fallback()}
+  return;}
+ if(b.dataset.q!==undefined){const i=+b.dataset.q,ans=b.dataset.a==='1',q=TF[i];
+  if(tfFirst[i]===null)tfFirst[i]=(ans===q[1]);
+  b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $('fb'+i).innerHTML=(ans===q[1]?'<b class="ok">✓ Correct.</b> ':'<b class="no">✗ Not quite.</b> ')+'The answer is <b>'+(q[1]?'True':'False')+'</b>. '+q[2];}
+ if(b.dataset.s!==undefined){const i=+b.dataset.s,h=SC[i][2],box=$('h'+i);
+  if(hintN[i]<h.length){hintN[i]++;box.hidden=false;box.innerHTML=h.slice(0,hintN[i]).map((t,k)=>`<p style="margin:4px 0"><b>Hint ${k+1}:</b> ${t}</p>`).join('');
+   b.textContent=hintN[i]<h.length?'Another hint':'No more hints. You\'ve got this!';}}
+});
+const check=()=>{const lo=+$('lo').value,hi=+$('hi').value,f=$('rangefb');
+ if(!$('lo').value||!$('hi').value){f.textContent='';return}
+ const okL=lo===1750,okH=hi===7450;
+ f.innerHTML=(okL&&okH)?'<b class="ok">✓ Right:</b> '+fmt(1750)+' to '+fmt(7450)+'. Even the low end is more than most people have saved.':'<b class="no">Check your math.</b> Add only the three bold rows: bumper, suspension, and window replacement.'+(okL?' Your low total is right.':'')+(okH?' Your high total is right.':'');};
+$('lo').addEventListener('input',check);$('hi').addEventListener('input',check);
+$('revealCost').addEventListener('click',()=>{$('costbox').hidden=false;const g=+$('guess').value;if(g)$('costbox').insertAdjacentHTML('beforeend',`<p class="mute">Your guess was ${fmt(g)}.</p>`);$('revealCost').hidden=true;});
+const secs=[...document.querySelectorAll('main section')];let cur=0;
+try{cur=Math.min(+localStorage.getItem('ai-step')||0,secs.length-1)}catch(e){}
+$('steps').innerHTML=secs.map((s,i)=>`<button type="button" data-go="${i}">${i+1}. ${s.dataset.step}</button>`).join('');
+const show=i=>{cur=i;secs.forEach((s,k)=>s.hidden=k!==i);
+ document.querySelectorAll('[data-go]').forEach((b,k)=>k===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
+ const pct=secs.length>1?i/(secs.length-1):1;$('fill').style.width=(pct*100)+'%';$('car').style.left=`calc(${pct*100}% - ${pct*34}px)`;
+ $('back').style.visibility=i?'visible':'hidden';$('next').style.visibility=i<secs.length-1?'visible':'hidden';
+ if(i===secs.length-1)refresh();
+ try{localStorage.setItem('ai-step',i)}catch(e){}};
+document.addEventListener('change',e=>{if(e.target.matches('#final input'))refresh()});
+$('steps').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){show(+b.dataset.go);window.scrollTo(0,0)}});
+$('back').addEventListener('click',()=>{if(cur>0){show(cur-1);window.scrollTo(0,0)}});
+$('next').addEventListener('click',()=>{if(cur<secs.length-1){show(cur+1);window.scrollTo(0,0)}});
+show(cur);
+}
+</script>
+</body>
+</html>
